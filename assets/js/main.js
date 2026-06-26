@@ -117,22 +117,34 @@ observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 // Experience Timeline Data
 const experiences = [
     {
+        date: "June 2026 — August 2026",
+        title: "Tech Intern",
+        company: "Rasyn AI",
+        desc: "Working on AI-driven products and systems at Rasyn AI, contributing to backend development, model integration, and product engineering."
+    },
+    {
         date: "April 2026 — Present",
         title: "Backend Developer Intern",
         company: "Cognera Technologies",
         desc: "Built and shipped 15+ production REST API endpoints with JWT authentication, rate-limiting middleware, and structured error handling. Optimized MongoDB aggregation pipelines reducing query response time by 35%."
     },
     {
-        date: "Summer 2026",
-        title: "Open Source Contributor",
-        company: "GirlScript Summer of Code (GSSOC'26)",
-        desc: "Active contributor to web development and machine learning repositories. Collaborated with global developers on impactful open-source projects."
+        date: "2026",
+        title: "Peer Reviewer",
+        company: "IDEA 2026 — Intelligent Data Engineering & AI, Jio Institute",
+        desc: "Served as a Technical Program Committee reviewer for IDEA 2026, an international Springer-published AI & data engineering conference (Dec 3–5, Navi Mumbai). Conducted double-blind peer reviews evaluating research quality, originality, and relevance across conference tracks."
     },
     {
-        date: "Summer 2026",
+        date: "2025 — Present",
         title: "Open Source Contributor",
-        company: "Social Summer of Code (SSOC'26)",
-        desc: "Participated in open-source initiatives, contributing to documentation, feature development, and bug fixes across multiple projects."
+        company: "mermaid-js · ossf · cognee & others",
+        desc: "Active contributor across multiple open-source projects. Opened the first-ever issue on mermaid-js/mermaid-cli (bug: missing timeout in Iconify icon pack tests) and authored a fix PR. Contributed a significant fix to ossf/cve-bin-tool — carrying over revision history when VEX file inputs and outputs differ, receiving 26 review comments. Also contributed to cognee and other repositories."
+    },
+    {
+        date: "March 2025 — December 2025",
+        title: "PR Head",
+        company: "ASME Student Section",
+        desc: "Led public relations and outreach for the ASME Student Section, managing communications, organizing technical events, and representing the chapter externally."
     }
 ];
 
@@ -185,7 +197,8 @@ const galleryItems = [
     { image: "assets/images/projects/poster.jpeg", caption: "Technical Poster Design - Winner" },
     { image: "assets/images/projects/bot.jpeg", caption: "Metal Sorting Device - Hyderabad" },
     { image: "assets/images/projects/robo.jpeg", caption: "Robowars - Jaipur" },
-    { image: "assets/images/projects/speed.jpeg", caption: "Organized and Managed Events" }
+    { image: "assets/images/projects/speed.jpeg", caption: "Organized and Managed Events" },
+    { image: "", caption: "Research — coming soon" }
 ];
 
 // ========== RENDER FUNCTIONS ==========
@@ -230,8 +243,11 @@ function renderGallery() {
     if (!container) return;
     
     container.innerHTML = galleryItems.map(item => `
-        <div class="gallery-item" onclick="showImageModal('${item.image}', '${item.caption}')">
-            <img src="${item.image}" class="gallery-image" alt="${item.caption}" onerror="this.src='https://placehold.co/400x300/ffd9e4/7a4b5c?text=Add+Image+Here'">
+        <div class="gallery-item" onclick="${item.image ? `showImageModal('${item.image}', '${item.caption}')` : ''}">
+            ${item.image
+                ? `<img src="${item.image}" class="gallery-image" alt="${item.caption}" onerror="this.style.background='var(--accent-muted)';this.removeAttribute('src')">`
+                : `<div class="gallery-image gallery-placeholder"></div>`
+            }
             <div class="gallery-caption">${item.caption}</div>
         </div>
     `).join('');

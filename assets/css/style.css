@@ -145,10 +145,7 @@ body {
     font-size: 2.8rem;
     font-weight: 600;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, var(--text-primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text-primary);
 }
 
 .hero-subtitle {
@@ -251,15 +248,6 @@ body {
     overflow: hidden;
 }
 
-.project-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-muted));
-}
 
 .project-card:hover {
     transform: translateY(-4px);
@@ -360,6 +348,7 @@ body {
     margin-bottom: 0.5rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -413,7 +402,22 @@ body {
     width: 100%;
     height: 180px;
     object-fit: cover;
-    background: linear-gradient(135deg, var(--accent-muted), transparent);
+    background: var(--accent-muted);
+}
+
+.gallery-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+    opacity: 0.6;
+    cursor: default;
+}
+
+.gallery-placeholder::after {
+    content: 'photo coming soon';
 }
 
 .gallery-caption {
